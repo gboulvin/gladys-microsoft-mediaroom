@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-08
+
 ### Added
 
 - First version of the Microsoft Mediaroom integration: one device per set-top box (IPv4 addresses in the configuration) with power, channel, remote-control buttons and a read-only playback status fed by the multicast NOTIFY messages, all over the local network.
@@ -25,4 +27,5 @@ the notes of the version's GitHub Release.
 
 - The template demo devices, weather driver and their manifest entries, tests and documentation.
 
-[Unreleased]: https://github.com/gboulvin/gladys-microsoft-mediaroom/commits/main
+[Unreleased]: https://github.com/gboulvin/gladys-microsoft-mediaroom/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/gboulvin/gladys-microsoft-mediaroom/releases/tag/v1.1.0
