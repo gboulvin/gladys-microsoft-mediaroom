@@ -12,6 +12,17 @@ the notes of the version's GitHub Release.
 
 ### Added
 
-- First version of the Microsoft Mediaroom integration, created from the Gladys JavaScript template.
+- First version of the Microsoft Mediaroom integration: one device per set-top box (IPv4 addresses in the configuration) with power, channel, remote-control buttons and a read-only playback status fed by the multicast NOTIFY messages, all over the local network.
+- Configuration button to search for set-top boxes announcing themselves.
+- Scene trigger `playback_changed`, scene actions `send_key`, `set_channel` and `set_power`, and the `stb_status` dashboard widget.
+- Manifest texts and documentation in English, French, German and Spanish; new cover image.
+
+### Changed
+
+- Checked that `@gladysassistant/integration-sdk` is at its latest version (0.16.1).
+
+### Removed
+
+- The template demo devices, weather driver and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-microsoft-mediaroom/commits/main

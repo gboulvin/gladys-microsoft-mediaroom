@@ -3,147 +3,206 @@
   "type": "device",
   "name": "Microsoft Mediaroom",
   "description": {
-    "en": "Mediaroom TV set-top boxes: power, channel, remote control keys, playback status",
-    "fr": "Intégration Microsoft Mediaroom pour Gladys Assistant.",
-    "de": "Microsoft Mediaroom-Integration für Gladys Assistant.",
-    "es": "Integración de Microsoft Mediaroom para Gladys Assistant."
+    "en": "Control Mediaroom TV set-top boxes: power, channel, remote keys, playback status",
+    "fr": "Pilotez vos décodeurs TV Mediaroom : marche/arrêt, chaîne, télécommande, état de lecture",
+    "de": "Mediaroom-TV-Receiver steuern: Ein/Aus, Programm, Fernbedienung, Wiedergabestatus",
+    "es": "Controle decodificadores de TV Mediaroom: encendido, canal, mando y estado de reproducción"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-microsoft-mediaroom:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-microsoft-mediaroom/main/cover.png",
   "categories": ["multimedia"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "Enter the fixed IP address of each Mediaroom set-top box. Everything stays on your home network. The status (power, playback) needs the box multicast messages to reach the container, so run it on the host network if the state stays unknown.",
+        "fr": "Saisissez l'adresse IP fixe de chaque décodeur Mediaroom. Tout reste sur votre réseau local. L'état (marche, lecture) demande que les messages multicast du décodeur atteignent le conteneur : utilisez le réseau hôte si l'état reste inconnu.",
+        "de": "Geben Sie die feste IP-Adresse jeder Mediaroom-Set-Top-Box ein. Alles bleibt in Ihrem Heimnetz. Für den Status (Ein, Wiedergabe) müssen die Multicast-Meldungen der Box den Container erreichen: Nutzen Sie das Host-Netzwerk, wenn der Status unbekannt bleibt.",
+        "es": "Introduzca la dirección IP fija de cada decodificador Mediaroom. Todo queda en su red local. El estado (encendido, reproducción) requiere que los mensajes multicast del decodificador lleguen al contenedor: use la red del host si el estado sigue desconocido."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/mediaroom/",
+          "label": {
+            "en": "Home Assistant documentation",
+            "fr": "Documentation Home Assistant",
+            "de": "Home-Assistant-Dokumentation",
+            "es": "Documentación de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "hosts",
+      "type": "string",
+      "label": {
+        "en": "Set-top boxes",
+        "fr": "Décodeurs",
+        "de": "Set-Top-Boxen",
+        "es": "Decodificadores"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "IPv4 addresses of the boxes, separated by commas.",
+        "fr": "Adresses IPv4 des décodeurs, séparées par des virgules.",
+        "de": "IPv4-Adressen der Boxen, durch Kommas getrennt.",
+        "es": "Direcciones IPv4 de los decodificadores, separadas por comas."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "placeholder": {
+        "en": "e.g. 192.168.1.50, 192.168.1.51",
+        "fr": "ex. 192.168.1.50, 192.168.1.51",
+        "de": "z. B. 192.168.1.50, 192.168.1.51",
+        "es": "p. ej. 192.168.1.50, 192.168.1.51"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
+      "default": ""
     }
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "discover",
+      "label": {
+        "en": "Search for set-top boxes (15 s)",
+        "fr": "Chercher les décodeurs (15 s)",
+        "de": "Set-Top-Boxen suchen (15 s)",
+        "es": "Buscar decodificadores (15 s)"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "playback_changed",
+      "label": {
+        "en": "Playback status changed",
+        "fr": "État de lecture modifié",
+        "de": "Wiedergabestatus geändert",
+        "es": "Estado de reproducción cambiado"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A set-top box went to standby, started live TV, a recording or timeshift, or stopped.",
+        "fr": "Un décodeur est passé en veille, en TV en direct, en enregistrement, en différé ou à l'arrêt.",
+        "de": "Eine Set-Top-Box wechselte in Standby, Live-TV, Aufnahme, Timeshift oder Stopp.",
+        "es": "Un decodificador pasó a espera, TV en directo, grabación, pausa en directo o detenido."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
+          "label": {
+            "en": "Set-top box",
+            "fr": "Décodeur",
+            "de": "Set-Top-Box",
+            "es": "Decodificador"
+          },
+          "required": false
         },
         {
-          "key": "target",
+          "key": "state",
           "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          },
           "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
+            {
+              "value": "standby",
+              "label": {
+                "en": "Standby",
+                "fr": "Veille",
+                "de": "Standby",
+                "es": "En espera"
+              }
+            },
+            {
+              "value": "live",
+              "label": {
+                "en": "Live TV",
+                "fr": "TV en direct",
+                "de": "Live-TV",
+                "es": "TV en directo"
+              }
+            },
+            {
+              "value": "recorded",
+              "label": {
+                "en": "Recording",
+                "fr": "Enregistrement",
+                "de": "Aufnahme",
+                "es": "Grabación"
+              }
+            },
+            {
+              "value": "timeshift",
+              "label": {
+                "en": "Timeshift",
+                "fr": "Différé",
+                "de": "Timeshift",
+                "es": "Pausa en directo"
+              }
+            },
+            {
+              "value": "stopped",
+              "label": {
+                "en": "Stopped",
+                "fr": "Arrêté",
+                "de": "Gestoppt",
+                "es": "Detenido"
+              }
+            }
           ]
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "state",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "New status",
+            "fr": "Nouvel état",
+            "de": "Neuer Status",
+            "es": "Nuevo estado"
+          }
+        },
+        {
+          "key": "previous",
+          "type": "string",
+          "label": {
+            "en": "Previous status",
+            "fr": "État précédent",
+            "de": "Vorheriger Status",
+            "es": "Estado anterior"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "send_key",
+      "label": {
+        "en": "Press a remote key",
+        "fr": "Appuyer sur une touche",
+        "de": "Fernbedienungstaste drücken",
+        "es": "Pulsar una tecla del mando"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Send a remote-control key to a set-top box.",
+        "fr": "Envoie une touche de télécommande à un décodeur.",
+        "de": "Sendet eine Fernbedienungstaste an eine Set-Top-Box.",
+        "es": "Envía una tecla del mando a un decodificador."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,28 +210,430 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Set-top box",
+            "fr": "Décodeur",
+            "de": "Set-Top-Box",
+            "es": "Decodificador"
+          },
           "required": true
+        },
+        {
+          "key": "key",
+          "type": "select",
+          "label": {
+            "en": "Key",
+            "fr": "Touche",
+            "de": "Taste",
+            "es": "Tecla"
+          },
+          "required": true,
+          "options": [
+            {
+              "value": "Power",
+              "label": {
+                "en": "Power",
+                "fr": "Marche/arrêt",
+                "de": "Ein/Aus",
+                "es": "Encender/apagar"
+              }
+            },
+            {
+              "value": "Up",
+              "label": {
+                "en": "Up",
+                "fr": "Haut",
+                "de": "Oben",
+                "es": "Arriba"
+              }
+            },
+            {
+              "value": "Down",
+              "label": {
+                "en": "Down",
+                "fr": "Bas",
+                "de": "Unten",
+                "es": "Abajo"
+              }
+            },
+            {
+              "value": "Left",
+              "label": {
+                "en": "Left",
+                "fr": "Gauche",
+                "de": "Links",
+                "es": "Izquierda"
+              }
+            },
+            {
+              "value": "Right",
+              "label": {
+                "en": "Right",
+                "fr": "Droite",
+                "de": "Rechts",
+                "es": "Derecha"
+              }
+            },
+            {
+              "value": "OK",
+              "label": {
+                "en": "OK",
+                "fr": "OK",
+                "de": "OK",
+                "es": "OK"
+              }
+            },
+            {
+              "value": "Back",
+              "label": {
+                "en": "Back",
+                "fr": "Retour",
+                "de": "Zurück",
+                "es": "Atrás"
+              }
+            },
+            {
+              "value": "Exit",
+              "label": {
+                "en": "Exit",
+                "fr": "Quitter",
+                "de": "Beenden",
+                "es": "Salir"
+              }
+            },
+            {
+              "value": "Menu",
+              "label": {
+                "en": "Menu",
+                "fr": "Menu",
+                "de": "Menü",
+                "es": "Menú"
+              }
+            },
+            {
+              "value": "Guide",
+              "label": {
+                "en": "Guide",
+                "fr": "Guide",
+                "de": "Programmführer",
+                "es": "Guía"
+              }
+            },
+            {
+              "value": "Info",
+              "label": {
+                "en": "Info",
+                "fr": "Info",
+                "de": "Info",
+                "es": "Información"
+              }
+            },
+            {
+              "value": "ProgUp",
+              "label": {
+                "en": "Channel up",
+                "fr": "Chaîne +",
+                "de": "Programm +",
+                "es": "Canal +"
+              }
+            },
+            {
+              "value": "ProgDown",
+              "label": {
+                "en": "Channel down",
+                "fr": "Chaîne -",
+                "de": "Programm -",
+                "es": "Canal -"
+              }
+            },
+            {
+              "value": "VolUp",
+              "label": {
+                "en": "Volume up",
+                "fr": "Volume +",
+                "de": "Lauter",
+                "es": "Volumen +"
+              }
+            },
+            {
+              "value": "VolDown",
+              "label": {
+                "en": "Volume down",
+                "fr": "Volume -",
+                "de": "Leiser",
+                "es": "Volumen -"
+              }
+            },
+            {
+              "value": "Mute",
+              "label": {
+                "en": "Mute",
+                "fr": "Muet",
+                "de": "Stumm",
+                "es": "Silencio"
+              }
+            },
+            {
+              "value": "PlayPause",
+              "label": {
+                "en": "Play/Pause",
+                "fr": "Lecture/Pause",
+                "de": "Wiedergabe/Pause",
+                "es": "Reproducir/Pausa"
+              }
+            },
+            {
+              "value": "Stop",
+              "label": {
+                "en": "Stop",
+                "fr": "Stop",
+                "de": "Stopp",
+                "es": "Detener"
+              }
+            },
+            {
+              "value": "Rewind",
+              "label": {
+                "en": "Rewind",
+                "fr": "Retour rapide",
+                "de": "Zurückspulen",
+                "es": "Retroceder"
+              }
+            },
+            {
+              "value": "Forward",
+              "label": {
+                "en": "Fast forward",
+                "fr": "Avance rapide",
+                "de": "Vorspulen",
+                "es": "Avanzar"
+              }
+            },
+            {
+              "value": "Rec",
+              "label": {
+                "en": "Record",
+                "fr": "Enregistrer",
+                "de": "Aufnehmen",
+                "es": "Grabar"
+              }
+            },
+            {
+              "value": "Favourite",
+              "label": {
+                "en": "Favourites",
+                "fr": "Favoris",
+                "de": "Favoriten",
+                "es": "Favoritos"
+              }
+            },
+            {
+              "value": "VoD",
+              "label": {
+                "en": "Video on demand",
+                "fr": "Vidéo à la demande",
+                "de": "Video on Demand",
+                "es": "Vídeo a la carta"
+              }
+            },
+            {
+              "value": "Red",
+              "label": {
+                "en": "Red",
+                "fr": "Rouge",
+                "de": "Rot",
+                "es": "Rojo"
+              }
+            },
+            {
+              "value": "Green",
+              "label": {
+                "en": "Green",
+                "fr": "Vert",
+                "de": "Grün",
+                "es": "Verde"
+              }
+            },
+            {
+              "value": "Yellow",
+              "label": {
+                "en": "Yellow",
+                "fr": "Jaune",
+                "de": "Gelb",
+                "es": "Amarillo"
+              }
+            },
+            {
+              "value": "Blue",
+              "label": {
+                "en": "Blue",
+                "fr": "Bleu",
+                "de": "Blau",
+                "es": "Azul"
+              }
+            }
+          ]
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "sent",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "Key sent",
+            "fr": "Touche envoyée",
+            "de": "Taste gesendet",
+            "es": "Tecla enviada"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_channel",
+      "label": {
+        "en": "Tune a channel",
+        "fr": "Changer de chaîne",
+        "de": "Programm wählen",
+        "es": "Cambiar de canal"
+      },
+      "description": {
+        "en": "Tune a set-top box to a channel number.",
+        "fr": "Règle un décodeur sur un numéro de chaîne.",
+        "de": "Stellt eine Set-Top-Box auf eine Programmnummer ein.",
+        "es": "Sintoniza un decodificador en un número de canal."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Set-top box",
+            "fr": "Décodeur",
+            "de": "Set-Top-Box",
+            "es": "Decodificador"
+          },
+          "required": true
+        },
+        {
+          "key": "channel",
+          "type": "number",
+          "label": {
+            "en": "Channel number",
+            "fr": "Numéro de chaîne",
+            "de": "Programmnummer",
+            "es": "Número de canal"
+          },
+          "required": true,
+          "min": 0,
+          "max": 999
+        }
+      ],
+      "outputs": [
+        {
+          "key": "channel",
+          "type": "number",
+          "label": {
+            "en": "Channel",
+            "fr": "Chaîne",
+            "de": "Programm",
+            "es": "Canal"
+          }
+        }
+      ]
+    },
+    {
+      "key": "set_power",
+      "label": {
+        "en": "Switch a set-top box on or off",
+        "fr": "Allumer ou éteindre un décodeur",
+        "de": "Set-Top-Box ein- oder ausschalten",
+        "es": "Encender o apagar un decodificador"
+      },
+      "description": {
+        "en": "Switch a set-top box on or put it in standby.",
+        "fr": "Allume un décodeur ou le met en veille.",
+        "de": "Schaltet eine Set-Top-Box ein oder in Standby.",
+        "es": "Enciende un decodificador o lo pone en espera."
+      },
+      "timeout_seconds": 15,
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Set-top box",
+            "fr": "Décodeur",
+            "de": "Set-Top-Box",
+            "es": "Decodificador"
+          },
+          "required": true
+        },
+        {
+          "key": "power",
+          "type": "select",
+          "label": {
+            "en": "Power",
+            "fr": "Alimentation",
+            "de": "Strom",
+            "es": "Energía"
+          },
+          "required": true,
+          "default": "on",
+          "options": [
+            {
+              "value": "on",
+              "label": {
+                "en": "On",
+                "fr": "Allumé",
+                "de": "Ein",
+                "es": "Encendido"
+              }
+            },
+            {
+              "value": "off",
+              "label": {
+                "en": "Standby",
+                "fr": "Veille",
+                "de": "Standby",
+                "es": "En espera"
+              }
+            }
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "key": "power",
+          "type": "string",
+          "label": {
+            "en": "Power",
+            "fr": "Alimentation",
+            "de": "Strom",
+            "es": "Energía"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "stb_status",
+      "label": {
+        "en": "Set-top boxes",
+        "fr": "Décodeurs TV",
+        "de": "Set-Top-Boxen",
+        "es": "Decodificadores"
       },
-      "icon": "activity",
+      "description": {
+        "en": "Status of each set-top box with a power button.",
+        "fr": "État de chaque décodeur avec un bouton marche/arrêt.",
+        "de": "Status jeder Set-Top-Box mit Ein/Aus-Taste.",
+        "es": "Estado de cada decodificador con botón de encendido."
+      },
+      "icon": "tv",
       "action_timeout_seconds": 15
     }
   ]
